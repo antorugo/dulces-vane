@@ -1,0 +1,15 @@
+{
+  "name": "Dulces Vane",
+  "short_name": "Dulces Vane",
+  "start_url": "/dulces-vane/",
+  "display": "standalone",
+  "background_color": "#FFF8F3",
+  "theme_color": "#C25E2E",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Login</h2>
+
+<input id="usuario" placeholder="Usuario"><br>
+<input id="password" type="password" placeholder="Contraseña"><br>
+<button onclick="login()">Ingresar</button>
+
+<script>
+const URL = "https://script.google.com/macros/s/AKfycbzSqQ45hj5enuxP5176q4zwzMZ6tn1vUwGyF5TFeZJzpNH57dEIAMI5I2oQX9-EJDi8/exec";
+
+function login() {
+  fetch(URL, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "login",
+      usuario: usuario.value,
+      password: password.value
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.mensaje === "Login correcto") {
+      // Guardar credenciales en localStorage
+      localStorage.setItem("usuario", usuario.value);
+      localStorage.setItem("password", password.value);
+
+      // Redirigir a la página de ventas
+      window.location.href = "index.html";
+    } else {
+      alert("Usuario o contraseña incorrectos");
+    }
+  });
+}
+</script>
+</body>
+</html>
